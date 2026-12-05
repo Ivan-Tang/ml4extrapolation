@@ -42,6 +42,10 @@ docs/paper/*.fls
 docs/paper/*.fdb_latexmk
 docs/paper/*.out
 docs/paper/*.blg
+docs/paper/msNotes.bib
+
+# Claude Code / 本地工具目录
+.claude/
 
 # PF2nlfff 训练产物
 trainer/
