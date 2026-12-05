@@ -1,0 +1,66 @@
+---
+# NF2 配置文件 - 用于您的 SHARP 数据
+base_path: "/Users/IvanTang/Solarphysics/ml4extrapolation/results"
+work_directory: "/Users/IvanTang/Solarphysics/ml4extrapolation/work"
+
+# 日志配置
+logging:
+  project: "SHARP_7570_extrapolation"
+  name: "20210419_test"
+  
+# 数据配置
+data:
+  type: fits
+  slices:
+    - fits_path:
+        Br: "/Users/IvanTang/Solarphysics/ml4extrapolation/data/202104190000-202104200000-12816/hmi.sharp_cea_720s.7570.20210419_000000_TAI.Br.fits"
+        Bt: "/Users/IvanTang/Solarphysics/ml4extrapolation/data/202104190000-202104200000-12816/hmi.sharp_cea_720s.7570.20210419_000000_TAI.Bt.fits"
+        Bp: "/Users/IvanTang/Solarphysics/ml4extrapolation/data/202104190000-202104200000-12816/hmi.sharp_cea_720s.7570.20210419_000000_TAI.Bp.fits"
+      error_path:
+        Br_err: "/Users/IvanTang/Solarphysics/ml4extrapolation/data/202104190000-202104200000-12816/hmi.sharp_cea_720s.7570.20210419_000000_TAI.Br_err.fits"
+        Bt_err: "/Users/IvanTang/Solarphysics/ml4extrapolation/data/202104190000-202104200000-12816/hmi.sharp_cea_720s.7570.20210419_000000_TAI.Bt_err.fits"
+        Bp_err: "/Users/IvanTang/Solarphysics/ml4extrapolation/data/202104190000-202104200000-12816/hmi.sharp_cea_720s.7570.20210419_000000_TAI.Bp_err.fits"
+      batch_size: 2048
+      type: sharp  # 使用 SHARP 数据集类型
+  
+  # 随机采样配置
+  random_config:
+    batch_size: 4096
+  
+  # 边界条件配置
+  boundary_config:
+    type: potential
+    strides: 4
+  
+  # 其他参数
+  num_workers: 4
+  iterations: 20000
+  z_range: [0, 150]  # 外推高度范围 (Mm)
+  validation_batch_size: 32768
+  log_shape: true
+
+# 模型配置
+model:
+  type: b  # 直接预测磁场
+  dim: 256  # 隐藏层维度
+  
+# 训练配置
+training:
+  epochs: 50
+  validation_interval: 2000  # 每2000步验证一次
+  
+  # 损失函数配置
+  loss_config:
+    - type: boundary
+      name: boundary
+      lambda: 
+        start: 1000.0
+        end: 1.0
+        iterations: 50000
+      ds_id: [boundary_01, potential]
+    
+    - type: force_free
+      lambda: 0.1
+    
+    - type: divergence
+      lambda: 0.1

@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+
+# 数据文件（体积大，不入库）
+data/
+*.fits
+*.npy
+*.npz
+
+# 实验输出
+results/
+work/
+wandb/
+benchmark_results.csv
+*.csv
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*.ipynb
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# 离线依赖（服务器本地安装，不入库）
+_wheels/
+_rtmag_env/
+
+# 生成的图与扫描结果
+figs/
+sweep_results.csv
+
+# 论文图件需要入库（docs/figs 由 gen_paper_figs.py 生成）
+!docs/figs/
+!docs/figs/**
+
+# LaTeX 编译中间文件（保留 ms.pdf / ms.bbl）
+docs/paper/*.aux
+docs/paper/*.log
+docs/paper/*.fls
+docs/paper/*.fdb_latexmk
+docs/paper/*.out
+docs/paper/*.blg
+
+# PF2nlfff 训练产物
+trainer/
